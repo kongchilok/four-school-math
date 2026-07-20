@@ -48,7 +48,7 @@ MathJax = {
   }
   [data-theme="dark"] {
     --bg: #1a1916; --surface: #25241f; --ink: #f0eee6; --ink-soft: #c2bfb2;
-    --muted: #8a877c; --line: #3a382f; --accent: #e09161; --accent-soft: #3a2a1f;
+    --muted: #959087; --line: #3a382f; --accent: #e09161; --accent-soft: #3a2a1f;
     --ok: #6ab98c; --ok-soft: #1f3329; --no: #e08080; --no-soft: #38221f;
     --gold: #d9b35f; --given-bg: #2c2a22; --given-line: #4d4734;
     --formula-bg: #1f2c2f; --formula-line: #3a5159; --formula-ink: #9fd0db;
@@ -78,24 +78,11 @@ MathJax = {
   header .sub { color: var(--muted); font-size: 0.92rem; margin-top: 0.45rem; }
   .header-rule { position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; border: 1px solid rgba(200,151,63,0.25); border-radius: 50%; }
   .header-rule::after { content: ""; position: absolute; inset: 26px; border: 1px solid rgba(200,151,63,0.15); border-radius: 50%; }
+  /* dark theme flips --ink to a light color for body text, which would invert this masthead to a
+     light band if it inherited --ink/--bg like the rest of the page; pin it to the dark surface pair instead */
+  [data-theme="dark"] header { background: var(--surface); color: var(--ink); }
+  [data-theme="contrast"] .eyebrow { color: #c8973f; }
 
-  /* Year tabs */
-  .year-bar { background: var(--ink); padding: 0 1.5rem 1.4rem; }
-  .year-inner { max-width: 760px; margin: 0 auto; display: flex; gap: 0.5rem; }
-  .year-tab {
-    font-family: system-ui, sans-serif; font-size: 0.95rem; font-weight: 500;
-    padding: 0.5rem 1.4rem; border-radius: 99px; cursor: pointer;
-    background: transparent; color: var(--muted);
-    border: 1px solid rgba(255,255,255,0.18); transition: all 0.18s;
-  }
-  .year-tab:hover { color: var(--bg); border-color: var(--gold); }
-  .year-tab.active { background: var(--gold); color: #1d1c1a; border-color: var(--gold); font-weight: 600; }
-
-  .toolbar { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.7rem 1.5rem; transition: background 0.3s; }
-  .toolbar-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .progress-track { flex: 1; min-width: 120px; height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.5s cubic-bezier(.4,0,.2,1); }
-  .progress-text { font-size: 0.8rem; color: var(--ink-soft); font-family: system-ui, sans-serif; white-space: nowrap; }
   .theme-group { display: flex; align-items: center; gap: 0.55rem; font-family: system-ui, sans-serif; }
   .theme-label { font-size: 0.72rem; color: var(--muted); margin-right: 0.2rem; }
   .theme-btn { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); cursor: pointer; padding: 0; transition: transform 0.12s, border-color 0.12s; }
@@ -105,11 +92,6 @@ MathJax = {
   .tb-contrast { background: linear-gradient(135deg, #fff 50%, #000 50%); }
 
   main { max-width: 760px; margin: 0 auto; padding: 2.2rem 1.5rem 5rem; }
-  .section-head { margin: 2.5rem 0 1.5rem; display: flex; align-items: baseline; gap: 0.8rem; }
-  .section-head:first-child { margin-top: 0; }
-  .section-num { font-family: system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; font-weight: 600; }
-  .section-head h2 { font-size: 1.35rem; font-weight: 600; }
-  .section-line { flex: 1; height: 1px; background: var(--line); align-self: center; }
 
   .q { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1.6rem 1.7rem; margin-bottom: 1.3rem; position: relative; transition: background 0.3s, border-color 0.3s; }
   .q-top { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.9rem; }
@@ -154,8 +136,8 @@ MathJax = {
   .panel.hint { background: var(--hint-bg); border: 1px solid var(--hint-line); }
   .panel.hint .panel-head { color: var(--hint-ink); }
   .panel.hint .hint-text { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.7; }
-  .panel.feedback.right { background: var(--ok-soft); border: 1px solid var(--ok); border-left: 3px solid var(--ok); }
-  .panel.feedback.wrongbg { background: var(--no-soft); border: 1px solid var(--no); border-left: 3px solid var(--no); }
+  .panel.feedback.right { background: var(--ok-soft); border: 1px solid var(--ok); }
+  .panel.feedback.wrongbg { background: var(--no-soft); border: 1px solid var(--no); }
   .panel.solution { background: var(--bg); border: 1px solid var(--line); }
   .panel.solution .panel-head { color: var(--accent); }
   .fb-verdict { font-family: system-ui, sans-serif; font-weight: 600; font-size: 0.92rem; margin-bottom: 0.8rem; }
@@ -169,11 +151,6 @@ MathJax = {
 
   @keyframes fade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-  .summary { background: var(--ink); color: var(--bg); border-radius: 6px; padding: 2rem; margin-top: 2.5rem; text-align: center; display: none; }
-  .summary h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.4rem; }
-  .summary .score { font-size: 2.6rem; font-weight: 700; color: var(--gold); font-family: system-ui, sans-serif; }
-  .summary .score-sub { color: var(--muted); font-size: 0.85rem; font-family: system-ui, sans-serif; margin-top: 0.3rem; }
-
   footer { text-align: center; padding: 2rem 1.5rem 3rem; color: var(--muted); font-size: 0.78rem; font-family: system-ui, sans-serif; }
 
   @media (max-width: 600px) {
@@ -181,7 +158,6 @@ MathJax = {
     .q { padding: 1.3rem 1.2rem; }
     main { padding: 1.6rem 1rem 4rem; }
     .theme-label { display: none; }
-    .year-tab { padding: 0.45rem 1rem; font-size: 0.88rem; }
   }
 
   /* finder controls + single-question view */
@@ -207,6 +183,16 @@ MathJax = {
     .finder { gap: 0.45rem; }
     .ctl select { min-width: 4.2rem; font-size: 0.86rem; }
     .control-bar .theme-group { margin-left: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 </style>
 </head>
@@ -411,7 +397,8 @@ function renderSingle(){
   }
   syncControls();
   updateNav();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 }
 document.getElementById("findBtn").onclick = () => {
   const ys = document.getElementById("yearSel"), ks = document.getElementById("kindSel"), ns = document.getElementById("numSel");
